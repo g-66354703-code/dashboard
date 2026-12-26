@@ -47,7 +47,7 @@ h1 .yr{color:var(--red)}
 .sub .zh{letter-spacing:.2em;margin-inline-end:.5em}
 
 /* stat strip */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
 .stat,.statlink{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
 .stat .n{font-weight:800;font-size:2rem;line-height:1.1;color:var(--blue);font-variant-numeric:tabular-nums}
 .stat .l{font-size:.8rem;color:var(--muted);font-weight:500}
@@ -128,19 +128,7 @@ footer{position:relative;z-index:2;background:#1e7f3a;color:#fff;text-align:cent
 </div>
 </header><p style="font-size:13px;text-align:center;margin:8px auto 16px;max-width:760px">Portal perkongsian guru • Dokumen dalaman tertakluk pada kebenaran Google Drive.</p>
 <p class="motoline"><span class="mz">礼 * 仪 * 廉 * 耻</span><span class="mm">ADAB * SETIA * AMANAH * SOPAN</span></p>
-<section aria-label="Ringkasan sekolah" class="stats">
-<div class="stat" data-field="murid">
-<div class="n" id="nMurid">120</div>
-<div class="l">Bilangan murid</div>
-
-<div class="meta"><span class="upd" hidden=""></span></div>
-</div>
-<div class="stat" data-field="guru">
-<div class="n" id="nGuru">14</div>
-<div class="l">Bilangan guru</div>
-
-<div class="meta"><span class="upd" hidden=""></span></div>
-</div>
+<section aria-label="Akses penilaian" class="stats">
 <a class="statlink" href="#" id="lnkPBD" title="Akses dalaman — tertakluk pada kebenaran Google Drive">PBD<small>Pentaksiran Bilik Darjah</small></a>
 <a class="statlink" href="#" id="lnkMatriks" title="Akses dalaman — tertakluk pada kebenaran Google Drive">Matriks Tahun 4<small>Matriks pencapaian murid</small></a>
 </section>
@@ -174,8 +162,7 @@ footer{position:relative;z-index:2;background:#1e7f3a;color:#fff;text-align:cent
 <script>
 /* Tukar nilai di sini sahaja. "#" bermaksud pautan belum ditetapkan. */
 var CONFIG = {
-  murid: 120, guru: 14,
-  links: {
+    links: {
     'lnkPBD':'https://drive.google.com/drive/folders/1m1mDuP0R_bf19GUpkGVMtPmWO7GYfpdp?usp=drive_link','lnkMatriks':'#',
     't-pentadbiran':'https://drive.google.com/drive/folders/1eQNbCfNlOmOGWV7C7hK2AFWXPGQ_LA9J?usp=sharing','t-kurikulum':'https://drive.google.com/drive/folders/19unp246PuITmhwwQlFhpdUVyTnV34Gvh?usp=sharing','t-hem':'#','t-kokurikulum':'#',
     't-ptpo':'https://drive.google.com/drive/folders/1dciB17PJtHmFihncBb4Bqj9K0APDbD44?usp=sharing','t-minit':'https://drive.google.com/drive/folders/11OQolPdpKSyMXf154TaFBu_Zt2Yv2xFE?usp=drive_link','t-takwim':'https://drive.google.com/drive/folders/1Pscq4W7xXz0kVFKY0kzrZn0rdyNHQijC?usp=sharing','t-buku':'https://yuk-chih-pengurusan-2027-lengkap.kongsiewjin.chatgpt.site',
@@ -184,8 +171,6 @@ var CONFIG = {
   }
 };
 
-document.getElementById('nMurid').textContent=CONFIG.murid;
-document.getElementById('nGuru').textContent=CONFIG.guru;
 Object.keys(CONFIG.links).forEach(function(id){
  var el=document.getElementById(id),u=CONFIG.links[id]; if(!el)return;
  if(u&&u!=='#'){el.href=u;el.target='_blank';el.rel='noopener noreferrer';}
